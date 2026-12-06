@@ -75,7 +75,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Instrument Sa
 .fig:focus-visible .ph{outline:3px solid var(--red);outline-offset:3px}
 .no{position:absolute;top:12px;left:12px;font:400 15px/1.3 "Instrument Sans",sans-serif;color:var(--ink);background:rgba(255,255,255,.86);padding:3px 10px;border-radius:999px}
 .sold .ph::after{content:"Sold";position:absolute;inset:0;display:grid;place-items:center;background:rgba(225,6,0,.82);color:var(--cream);font:400 44px "Instrument Serif",Georgia,serif}
-.meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px}
+.meta{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:56px clamp(14px,1.6vw,20px) clamp(12px,1.4vw,18px);color:#fff;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,.18) 55%,transparent);pointer-events:none}
 .meta h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(24px,2.4vw,32px);margin:0;line-height:1.05}
 .meta span{font:400 15px/1.3 "Instrument Sans",sans-serif;white-space:nowrap}
 .fig p{margin:4px 0 0;color:var(--soft);font-size:15px}
@@ -115,7 +115,7 @@ details p{margin:0 0 18px;color:var(--soft)}
 .kit textarea::placeholder,.kit input::placeholder{color:rgba(247,239,226,.7)}
 .kit .pill{min-height:48px;padding:0 28px;flex:1 1 100%}
 .kit-ok{margin:28px 0 0;font-size:18px}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)!important;gap:36px}.grid .ph{aspect-ratio:4/5}.fig .meta h3{font-size:30px}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)!important;gap:36px}.grid .ph{aspect-ratio:4/5}.fig .meta h3{font-size:34px}.fig .meta span{font-size:17px}}
 @media(max-width:600px){.kit input{flex-basis:100%}.kit .pill{flex:1 1 100%}}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(56px,8vw,112px);padding-top:20px;border-top:1px solid rgba(247,239,226,.3);font-size:14px;text-align:left}
 .foot a{color:var(--cream)}
@@ -278,8 +278,7 @@ dialog::backdrop{background:rgba(26,10,8,.6)}
   const grid = document.getElementById("grid");
   grid.innerHTML = figs.map((f, i) => `
     <button class="fig${f.sold ? " sold" : ""}" data-i="${i}" aria-label="${f.name}, $600">
-      <div class="ph"><img src="m/${f.id}.jpg" alt="${f.name}" loading="lazy"><video src="m/${f.id}.mp4" muted loop playsinline preload="none"></video></div>
-      <div class="meta"><h3>${f.name}</h3><span>$600</span></div>
+      <div class="ph"><img src="m/${f.id}.jpg" alt="${f.name}" loading="lazy"><video src="m/${f.id}.mp4" muted loop playsinline preload="none"></video><div class="meta"><h3>${f.name}</h3><span>$600</span></div></div>
       <p>${f.d}</p>
     </button>`).join("");
   grid.querySelectorAll(".fig").forEach(b => {
