@@ -1,5 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boston Nutcrackers</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Eight one-of-a-kind hand-painted nutcrackers by Alena Sokolova & Konstantin Kapustin, Boston. $600 each.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -126,6 +131,8 @@ dialog::backdrop{background:rgba(26,10,8,.6)}
 @media(max-width:760px){.nav nav a:not(.pill){display:none}.dl{grid-template-columns:minmax(0,1fr)}.dl .ph{min-height:0;aspect-ratio:4/5}}
 @media(max-width:420px){.nav b{font-size:22px}.pill{padding:0 16px}dl div{grid-template-columns:minmax(0,1fr);gap:2px}.fig p{display:none}}
 </style>
+</head>
+<body>
 
 <header class="nav pad">
   <div class="in">
@@ -283,3 +290,5 @@ dialog::backdrop{background:rgba(26,10,8,.6)}
   (() => { const v = document.querySelector('#made video'); if (!v || !("IntersectionObserver" in window)) return;
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { threshold: .4 }).observe(v); })();
 </script>
+</body>
+</html>
