@@ -251,19 +251,12 @@ dialog::backdrop{background:rgba(26,10,8,.6)}
   grid.querySelectorAll(".fig").forEach(b => {
     const v = b.querySelector("video");
     const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
+    if (touch) return;
     b.addEventListener("mouseenter", play);
     b.addEventListener("focus", play);
     b.addEventListener("mouseleave", () => v.pause());
     b.addEventListener("blur", () => v.pause());
   });
-  if (touch && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      const v = e.target.querySelector("video");
-      if (e.isIntersecting) { v.preload = "auto"; const p = v.play(); if (p) p.catch(() => {}); e.target.classList.add("live"); }
-      else { v.pause(); e.target.classList.remove("live"); }
-    }), { rootMargin: "-35% 0px -35% 0px" });
-    grid.querySelectorAll(".fig").forEach(b => io.observe(b));
-  }
   const dlg = document.getElementById("dlg");
   grid.addEventListener("click", e => {
     const b = e.target.closest(".fig"); if (!b) return;
