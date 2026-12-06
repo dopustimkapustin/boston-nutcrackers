@@ -119,7 +119,8 @@ details p{margin:0 0 18px;color:var(--soft)}
 @media(max-width:600px){.kit input{flex-basis:100%}.kit .pill{flex:1 1 100%}}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(56px,8vw,112px);padding-top:20px;border-top:1px solid rgba(247,239,226,.3);font-size:14px;text-align:left}
 .foot a{color:var(--cream)}
-.foot{align-items:flex-end}.fl{display:flex;flex-direction:column;gap:6px}.copy{margin-left:auto;white-space:nowrap;opacity:.85}
+.foot{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;align-items:start}.foot>div{display:flex;flex-direction:column;gap:4px;min-width:0}.foot b{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:6px}.foot a{text-decoration:none;overflow-wrap:anywhere}.foot a:hover{text-decoration:underline}.copy{grid-column:1/-1;margin:12px 0 0;padding-top:20px;border-top:1px solid rgba(247,239,226,.2);opacity:.7}
+@media(max-width:600px){.foot{grid-template-columns:minmax(0,1fr)}}
 .snd{position:absolute;right:12px;bottom:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(26,10,8,.55);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
 .snd svg{width:20px;height:20px}
 .film{position:relative}
@@ -248,11 +249,10 @@ dialog::backdrop{background:rgba(26,10,8,.6)}
     <p class="kit-ok" id="kit-ok" hidden>Thank you! We'll be in touch soon.</p>
     <iframe name="kitf" title="" hidden></iframe>
     <div class="foot">
-      <div class="fl">
-        <span>Alena Sokolova &amp; Konstantin Kapustin · 450 Harrison Ave, Suite 404, Boston</span>
-        <span><a href="https://www.instagram.com/kapustin.digital/">@kapustin.digital</a> · <a href="https://www.instagram.com/s.alyona.art/">@s.alyona.art</a> · kapustinartist@gmail.com</span>
-      </div>
-      <span class="copy">© 2026 Boston Nutcrackers</span>
+      <div><b>Studio</b><span>Alena Sokolova &amp; Konstantin Kapustin</span><span>450 Harrison Ave, Suite 404</span><span>Boston, MA</span></div>
+      <div><b>Instagram</b><a href="https://www.instagram.com/kapustin.digital/">@kapustin.digital</a><a href="https://www.instagram.com/s.alyona.art/">@s.alyona.art</a></div>
+      <div><b>Email</b><a href="mailto:kapustinartist@gmail.com">kapustinartist@gmail.com</a></div>
+      <p class="copy">© 2026 Boston Nutcrackers</p>
     </div>
   </div>
 </footer>
