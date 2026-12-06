@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Boston Nutcrackers</title>
+<meta name="description" content="Eight one-of-a-kind hand-painted nutcrackers by Alena Sokolova & Konstantin Kapustin, Boston. $600 each.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a small drop of art objects, confident and warm
+   IDEA a studio brand site in the user's reference style: flat signal red, cream type, tall condensed serif
+   PICTURE the fireplace film as the hero, then each figure as a photo that comes alive on hover
+   COLOUR signal red #e10600, cream #f7efe2, deep ink #1a0a08; red stays red at night, cream sections darken
+   TYPE Instrument Serif display + Instrument Sans for UI and caps buttons
+   LAYOUT laptop: hero headline left, tall video right; phone: headline, video, price, button */
+:root{color-scheme:light dark;--red:#e10600;--cream:#f7efe2;--ink:#1a0a08;--bg:light-dark(#f7efe2,#140807);--fg:light-dark(#1a0a08,#f7efe2);--soft:light-dark(#6b524c,#c9b8b2);--card:light-dark(#ffffff,#241210);--line:light-dark(#e6d8c6,#3a2420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1280px;margin:0 auto}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:.92;margin:0}
+.caps{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.red{background:var(--red);color:var(--cream)}
+.nav{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:var(--red);color:var(--cream)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.nav b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;white-space:nowrap}
+.nav nav{display:flex;gap:24px;align-items:center}
+.nav a{color:var(--cream);text-decoration:none}
+.nav nav a:not(.pill){opacity:.8}
+.nav nav a:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--cream);color:var(--red)!important;text-decoration:none;border:0;cursor:pointer;font:700 14px "Instrument Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pill:hover{background:#fff}
+.pill.dark{background:var(--red);color:var(--cream)!important}
+.pill.dark:hover{background:#c00500}
+.pill.gold{background:#d8ae55;color:#1a0a08!important}
+.pill.gold:hover{background:#e3bd68}
+.hero{position:relative;overflow:hidden;min-height:min(calc(100svh - 64px),900px);display:flex;align-items:center}
+.hwrap{position:relative;z-index:1;max-width:1280px;width:100%;margin:0 auto;padding-block:clamp(40px,6vw,80px)}
+.htxt{max-width:min(54%,640px)}
+.hero h1{text-transform:uppercase;font-size:clamp(56px,6.2vw,104px);line-height:.88}
+.hero h1 i{display:block;font-style:italic}
+.from{margin:18px 0 0;font:400 clamp(24px,2.2vw,32px)/1.2 "Instrument Serif",Georgia,serif;opacity:.92}
+.buy{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(28px,4vw,44px)}
+.buy .price{font-family:"Instrument Serif",Georgia,serif;font-size:48px;line-height:1}
+.buy small{display:block;font-size:14px;line-height:1.3;opacity:.85;text-align:left}
+.pr{display:flex;align-items:center;gap:12px}
+.hvid{position:absolute;top:0;right:0;bottom:0;width:56%;-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.6) 18%,#000 40%);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.6) 18%,#000 40%)}
+.blb{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.seam{display:none}
+.blb i,.seam i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(225,6,0,.85) 0,rgba(225,6,0,.55) 30%,rgba(225,6,0,.2) 52%,transparent 70%);transform:translate(-50%,-50%);animation:bm var(--d) ease-in-out var(--l) infinite alternate}
+@keyframes bm{0%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.12)}100%{transform:translate(calc(-50% - var(--x)*.6),calc(-50% + var(--y)*.4)) scale(.9)}}
+@media(prefers-reduced-motion:reduce){.blb i{animation:none}}
+.spk{position:absolute;inset:0 0 0 auto;width:62%;pointer-events:none;z-index:0}
+.spk i{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff6d8 0,rgba(255,214,140,.55) 35%,transparent 70%);filter:blur(1.5px);opacity:0;animation:tw var(--d) ease-in-out var(--l) infinite}
+.spk i.b{background:radial-gradient(circle,rgba(255,190,120,.5) 0,rgba(255,120,60,.18) 45%,transparent 70%);filter:blur(10px)}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:var(--o);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.spk i{animation:none;opacity:calc(var(--o)*.6)}}
+.hvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.sec{padding-block:clamp(56px,8vw,120px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.head h2{font-size:clamp(52px,7.5vw,112px)}
+.head p{max-width:24em;margin:0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:clamp(32px,4vw,56px)}
+.fig{display:block;align-self:start;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.ph{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#1a0a08}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform .5s}
+.fig:hover .ph img{transform:scale(1.04)}
+.ph video{opacity:0}
+.fig:hover .ph video,.fig:focus-visible .ph video,.fig.live .ph video{opacity:1}
+.fig:focus-visible{outline:none}
+.fig:focus-visible .ph{outline:3px solid var(--red);outline-offset:3px}
+.no{position:absolute;top:12px;left:12px;font:400 15px/1.3 "Instrument Sans",sans-serif;color:var(--ink);background:rgba(255,255,255,.86);padding:3px 10px;border-radius:999px}
+.sold .ph::after{content:"Sold";position:absolute;inset:0;display:grid;place-items:center;background:rgba(225,6,0,.82);color:var(--cream);font:400 44px "Instrument Serif",Georgia,serif}
+.meta{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:56px clamp(14px,1.6vw,20px) clamp(12px,1.4vw,18px);color:#fff;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,.18) 55%,transparent);pointer-events:none}
+.meta h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(24px,2.4vw,32px);margin:0;line-height:1.05}
+.meta span{font:400 15px/1.3 "Instrument Sans",sans-serif;white-space:nowrap}
+.fig p{margin:4px 0 0;color:var(--soft);font-size:15px}
+
+
+.make h2{font-size:clamp(52px,7.5vw,112px)}
+.steps{list-style:none;margin:28px 0 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2em minmax(0,1fr);align-items:baseline;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(26px,2.8vw,38px);line-height:1.15;padding-block:6px;border-bottom:1px solid rgba(247,239,226,.25)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:600 13px "Instrument Sans",sans-serif;opacity:.7}
+.steps li em{font-style:normal;opacity:.6}
+.film{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:9/16;max-width:420px}
+.mk{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+@media(max-width:860px){.mk{display:flex;flex-direction:column;align-items:stretch;gap:0}.mtx{display:contents}.mk h2{order:1}.mk .film{order:2;margin:28px auto 0;width:100%}.mk .steps{order:3}.mk .by{order:4}}
+.film video{width:100%;height:100%;display:block}
+.by{margin:24px 0 0;opacity:.85;font-size:15px}
+.info .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+.info h2{font-size:clamp(44px,5.5vw,80px)}
+dl{margin:28px 0 0;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}
+dd{margin:0;color:var(--soft)}
+.deadline{margin-top:24px;display:inline-block;background:var(--red);color:var(--cream);padding:10px 18px;border-radius:999px;font-weight:600}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line);margin-top:28px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-size:18px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--soft)}
+.end{padding-block:clamp(64px,9vw,140px) calc(32px + env(safe-area-inset-bottom,0px));text-align:center}
+.end h2{font-size:clamp(64px,11vw,176px)}
+.end h2{font-size:clamp(56px,9vw,140px)}
+.ask{margin:12px auto 0;font-size:18px;opacity:.9}
+.kit{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:640px;margin:28px auto 0}
+.kit input{flex:1 1 200px;min-width:0;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(247,239,226,.5);background:rgba(255,255,255,.08);color:var(--cream);font:inherit;font-size:16px}
+.kit textarea{flex:1 1 100%;min-height:96px;padding:14px 18px;border-radius:24px;border:1px solid rgba(247,239,226,.5);background:rgba(255,255,255,.08);color:var(--cream);font:inherit;font-size:16px;resize:vertical}
+.kit textarea::placeholder,.kit input::placeholder{color:rgba(247,239,226,.7)}
+.kit .pill{min-height:48px;padding:0 28px;flex:1 1 100%}
+.kit-ok{margin:28px 0 0;font-size:18px}
+.visit{max-width:640px;margin:clamp(56px,8vw,96px) auto 0}
+.visit h3{font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;margin:0}
+.visit p{margin:12px 0 0;font-size:18px;opacity:.9;line-height:1.5}
+.visit p a{color:inherit;text-underline-offset:3px}
+.map{margin-top:28px;border-radius:24px;overflow:hidden;aspect-ratio:16/10;background:rgba(255,255,255,.08)}
+.map iframe{display:block;width:100%;height:100%;border:0;filter:grayscale(.2)}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)!important;gap:36px}.grid .ph{aspect-ratio:4/5}.fig .meta h3{font-size:34px}.fig .meta span{font-size:17px}}
+@media(max-width:600px){.kit input{flex-basis:100%}.kit .pill{flex:1 1 100%}}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(56px,8vw,112px);padding-top:20px;border-top:1px solid rgba(247,239,226,.3);font-size:14px;text-align:left}
+.foot a{color:var(--cream)}
+.foot{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;align-items:start}.foot>div{display:flex;flex-direction:column;gap:4px;min-width:0}.foot b{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:6px}.foot a{text-decoration:none;overflow-wrap:anywhere}.foot a:hover{text-decoration:underline}.copy{grid-column:1/-1;margin:12px 0 0;padding-top:20px;border-top:1px solid rgba(247,239,226,.2);opacity:.7}
+@media(max-width:600px){.foot{grid-template-columns:minmax(0,1fr)}}
+.snd{position:absolute;right:12px;bottom:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(26,10,8,.55);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.snd svg{width:20px;height:20px}
+.film{position:relative}
+dialog{border:0;border-radius:20px;padding:0;width:min(760px,calc(100vw - 32px));max-height:calc(100svh - 32px);background:var(--bg);color:var(--fg);overflow:hidden}
+.dsc{max-height:calc(100svh - 32px);overflow:auto;-webkit-overflow-scrolling:touch}
+dialog::backdrop{background:rgba(26,10,8,.6)}
+.dl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.dl .ph{border-radius:0;aspect-ratio:auto;min-height:420px}
+.dl .ph video{opacity:1}
+.dt{padding:28px;display:flex;flex-direction:column;gap:12px}
+.dt h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:48px;line-height:1;margin:0}
+.dt .pr{font-size:20px;font-weight:600}
+.dt .pr small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.dt p{margin:0;color:var(--soft)}
+.acts{display:grid;gap:10px;margin-top:auto;padding-top:12px}
+.acts a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 18px;border-radius:14px;text-decoration:none;font-weight:600;color:var(--fg);border:1px solid var(--line)}
+.acts a:first-child{background:var(--red);color:var(--cream);border-color:var(--red)}
+.fine{font-size:14px}
+.acts a.bb{flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:10px 18px;text-align:center}
+.acts a.bb b{font-size:20px;font-weight:600}
+.acts a.bb small{font-size:12px;font-weight:400;opacity:.85}
+.fine a{color:inherit}
+.acts a span{font-weight:400;opacity:.8;overflow-wrap:anywhere;text-align:right}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);font-size:22px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph video,.ph img{transition:none}}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.info .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0}.hwrap{order:1;padding:0;position:relative;z-index:3}.htxt{max-width:none;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(12px,2.5vh,28px) max(5vw,16px) 20px}.hero h1{font-size:min(17vw,150px);line-height:.86;text-align:center}.buy{justify-content:center;margin-top:20px}.from{margin-top:12px}.blb{display:none}.seam{display:block;order:2;position:relative;height:0;z-index:1;pointer-events:none}.hvid{order:3;position:relative!important;top:auto;right:auto;bottom:auto;left:auto;width:auto;flex:none;height:72svh;margin-top:-120px;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,calc(1 - var(--f,1))) 0,rgba(0,0,0,calc(1 - var(--f,1)*.6)) 70px,rgba(0,0,0,calc(1 - var(--f,1)*.15)) 150px,#000 210px);mask-image:linear-gradient(to bottom,rgba(0,0,0,calc(1 - var(--f,1))) 0,rgba(0,0,0,calc(1 - var(--f,1)*.6)) 70px,rgba(0,0,0,calc(1 - var(--f,1)*.15)) 150px,#000 210px)}.hwrap,.seam{will-change:transform,opacity}}
+@media(max-width:760px){.nav nav a:not(.pill){display:none}.dsc{height:calc(100svh - 32px);overflow:hidden}.dl{display:flex;flex-direction:column;height:100%}.dl .ph{flex:1 1 0;min-height:0;aspect-ratio:auto}.dt{flex:none;padding:20px 20px 22px;gap:10px}.dt h3{font-size:40px}}
+@media(max-width:420px){.nav b{font-size:22px}.pill{padding:0 16px}dl div{grid-template-columns:minmax(0,1fr);gap:2px}.fig p{display:none}}
+
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.65,.25,1) var(--rd,0s),transform 1.1s cubic-bezier(.2,.65,.25,1) var(--rd,0s)}
+.js .rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav pad">
+  <div class="in">
+    <b>Boston Nutcrackers</b>
+    <nav><a href="#eight">The eight</a><a href="#made">How they're made</a><a href="#info">Details</a><a class="pill gold" href="#eight">Shop</a></nav>
+  </div>
+</header>
+
+<section class="hero red pad">
+  <div class="hvid"><video data-v="hero" src="/m/hero.mp4" poster="/m/hero.jpg" autoplay muted loop playsinline aria-label="All eight nutcrackers on a fireplace ledge"></video></div>
+  <div class="blb" aria-hidden="true"><i style="left:46.3%;top:3%;width:189px;height:189px;--d:7.8s;--l:-5.5s;--x:32px;--y:-29px"></i><i style="left:48.9%;top:14%;width:169px;height:169px;--d:7.2s;--l:-0.4s;--x:-15px;--y:-23px"></i><i style="left:47.3%;top:25%;width:157px;height:157px;--d:7.2s;--l:-4.4s;--x:-4px;--y:-30px"></i><i style="left:46.1%;top:36%;width:203px;height:203px;--d:7.4s;--l:-7.3s;--x:14px;--y:-20px"></i><i style="left:49.0%;top:47%;width:207px;height:207px;--d:6.7s;--l:-4.9s;--x:-19px;--y:-22px"></i><i style="left:49.9%;top:58%;width:110px;height:110px;--d:6.0s;--l:-6.2s;--x:-14px;--y:25px"></i><i style="left:46.4%;top:69%;width:131px;height:131px;--d:10.8s;--l:-4.3s;--x:-9px;--y:-19px"></i><i style="left:46.0%;top:80%;width:198px;height:198px;--d:10.8s;--l:-3.1s;--x:-33px;--y:-7px"></i><i style="left:45.8%;top:91%;width:163px;height:163px;--d:6.7s;--l:-0.5s;--x:3px;--y:22px"></i><i style="left:47.9%;top:100%;width:187px;height:187px;--d:9.0s;--l:-5.7s;--x:-27px;--y:-11px"></i></div>
+  <div class="seam" aria-hidden="true"><i style="left:2.0%;top:-115px;width:330px;height:330px;--d:12.2s;--l:-4.3s;--x:-8px;--y:12px"></i><i style="left:31.8%;top:-136px;width:390px;height:390px;--d:9.9s;--l:-4.7s;--x:-35px;--y:-18px"></i><i style="left:55.2%;top:-122px;width:350px;height:350px;--d:11.1s;--l:-1.3s;--x:-6px;--y:-4px"></i><i style="left:83.2%;top:-140px;width:400px;height:400px;--d:14.0s;--l:-6.6s;--x:17px;--y:10px"></i><i style="left:97.2%;top:-112px;width:320px;height:320px;--d:11.7s;--l:-6.2s;--x:12px;--y:-17px"></i></div>
+  <div class="hwrap">
+    <div class="htxt">
+      <h1 class="serif">Eight<i>nutcrackers,</i>one of each</h1>
+      <p class="from">One of a kind, made with love<br>by Alena Sokolova &amp; Konstantin Kapustin</p>
+      <div class="buy">
+        <a class="pill gold" href="#eight">See all eight</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pad" id="eight">
+  <div class="in">
+    <div class="head">
+      <h2 class="serif">Meet the eight</h2>
+      <p id="left"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec red pad make" id="made">
+  <div class="in">
+    <div class="mk">
+      <div class="film"><video src="/m/film.mp4" poster="/m/film.jpg" controls muted loop playsinline preload="metadata" aria-label="Film: how the nutcrackers were made"></video></div>
+      <div class="mtx">
+        <h2 class="serif">How we made them</h2>
+      <ol class="steps">
+        <li>Sketch</li>
+        <li>3D model</li>
+        <li>3D-printed master</li>
+        <li>Silicone mold</li>
+        <li><span>Plaster casting <em>· only flawless casts made it</em></span></li>
+        <li>Base coat and hand-painting</li>
+        <li>Final glossy finish</li>
+      </ol>
+      <p class="by">By Alena Sokolova &amp; Konstantin Kapustin, SoWa Artists Studios, Boston.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pad info" id="info">
+  <div class="in">
+    <div>
+      <h2 class="serif">Details</h2>
+      <dl>
+        <div><dt>Price</dt><dd>$600 each, plus sales tax and shipping</dd></div>
+        <div><dt>Size</dt><dd>10 in (25 cm) tall</dd></div>
+        <div><dt>Materials</dt><dd>Cast plaster, hand-painted, metallic leaf, glossy finish. Some have faux fur.</dd></div>
+        <div><dt>Shipping</dt><dd>$75 within the US</dd></div>
+        <div><dt>Pickup</dt><dd>Free at our studio, 450 Harrison Ave, Boston</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2 class="serif">Questions</h2>
+      <details open><summary>Will you make more?</summary><p>No. The mold is retired. These eight are the whole series.</p></details>
+      <details><summary>Is it signed?</summary><p>Yes. We both sign every piece before it ships, and it comes with a certificate of authenticity.</p></details>
+      <details><summary>Does it actually crack nuts?</summary><p>No. It's a plaster sculpture, made to be looked at.</p></details>
+      <details><summary>Will it arrive by Christmas?</summary><p>Order by December 15. We ship within 1–2 business days.</p></details>
+      <details><summary>Can I give it as a gift?</summary><p>Of course. Gift wrapping is free.</p></details>
+      <details><summary>Are they fragile?</summary><p>They're plaster, so treat them like ceramics. We ship them double-boxed and insured.</p></details>
+      <details><summary>Can I see them in person?</summary><p>Yes. <a href="mailto:kapustinartist@gmail.com">Message us</a> and come by the studio in SoWa.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="red pad end">
+  <div class="in">
+    <h2 class="serif">Still have questions?</h2>
+    <p class="ask">Ask away, and we'll write back.</p>
+    <form class="kit" id="kit" action="https://app.kit.com/forms/10293343/subscriptions" method="post" target="kitf">
+      <input id="kit-name" name="fields[first_name]" type="text" placeholder="Name" autocomplete="given-name" required>
+      <input id="kit-email" name="email_address" type="email" placeholder="Email" autocomplete="email" required>
+      <textarea id="kit-q" name="fields[question]" rows="3" placeholder="Your question" required></textarea>
+      <button class="pill gold" type="submit">Send</button>
+    </form>
+    <p class="kit-ok" id="kit-ok" hidden>Thank you! We'll be in touch soon.</p>
+    <iframe name="kitf" title="" hidden></iframe>
+    <div class="visit">
+      <h3 class="serif">Or see them in person</h3>
+      <p>Come by our studio in SoWa.<br><a href="https://maps.google.com/?q=450+Harrison+Ave+Suite+404+Boston+MA+02118" target="_blank" rel="noopener">450 Harrison Ave, Suite 404, Boston</a></p>
+      <div class="map"><iframe title="Map: 450 Harrison Ave, Boston" src="https://www.google.com/maps?q=450+Harrison+Ave,+Boston,+MA+02118&amp;z=15&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+    <div class="foot">
+      <div><b>Artists</b><span>Alena Sokolova</span><span>Konstantin Kapustin</span></div>
+      <div><b>Instagram</b><a href="https://www.instagram.com/kapustin.digital/">@kapustin.digital</a><a href="https://www.instagram.com/s.alyona.art/">@s.alyona.art</a></div>
+      <div><b>Email</b><a href="mailto:kapustinartist@gmail.com">kapustinartist@gmail.com</a></div>
+      <p class="copy">© 2026 Boston Nutcrackers</p>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dlg"></dialog>
+
+<script>
+{
+  const EMAIL = "kapustinartist@gmail.com", IG = "https://ig.me/m/kapustin.digital";
+  const figs = [
+    {id:"fluffy",buy:"https://buy.stripe.com/4gM14o5LObzr0UN7y048000",name:"Fluffy",d:"Black and gold, with soft faux fur.",sold:false},
+    {id:"frosty",buy:"https://buy.stripe.com/dRm4gA2zC6f7bzrbOg48001",name:"Frosty",d:"White, with hand-dotted gold snowflakes and red boots.",sold:false},
+    {id:"goldy",buy:"https://buy.stripe.com/14A3cw5LO0UNeLDbOg48002",name:"Goldy",d:"Gold from head to toe, covered in tiny snowflakes.",sold:false},
+    {id:"knight-blue",buy:"https://buy.stripe.com/6oU8wQ3DGeLD9rjdWo48003",name:"Knight in Blue",d:"Blue harlequin, gold studs, fur boots.",sold:false},
+    {id:"spruce",buy:"https://buy.stripe.com/eVq28sa24gTL46Zg4w48004",name:"Spruce",d:"Hand-painted pine branches and cones.",sold:false},
+    {id:"orion",buy:"https://buy.stripe.com/bJe14o6PS5b3eLD5pS48005",name:"Orion",d:"Blue coat with gold studs and red trousers.",sold:false},
+    {id:"knight-green",buy:"https://buy.stripe.com/eVq28seik6f76f7f0s48006",name:"Knight in Green",d:"Green harlequin with tiny red dots.",sold:false},
+    {id:"dottie",buy:"https://buy.stripe.com/fZu28s6PS8nfgTL9G848007",name:"Dottie",d:"Gold polka dots and a red hat.",sold:false}
+  ];
+  const left = figs.filter(f => !f.sold).length;
+  const touch = matchMedia("(hover: none)").matches;
+  document.getElementById("left").textContent = `${left} of 8 available. ${touch ? "Tap" : "Hover or tap"} to see each one up close.`;
+  const grid = document.getElementById("grid");
+  grid.innerHTML = figs.map((f, i) => `
+    <button class="fig${f.sold ? " sold" : ""}" data-i="${i}" aria-label="${f.name}, $600">
+      <div class="ph"><img src="/m/${f.id}.jpg" alt="${f.name}" loading="lazy"><video src="/m/${f.id}.mp4" muted loop playsinline preload="none"></video><div class="meta"><h3>${f.name}</h3><span>$600</span></div></div>
+      <p>${f.d}</p>
+    </button>`).join("");
+  grid.querySelectorAll(".fig").forEach(b => {
+    const v = b.querySelector("video");
+    const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
+    if (touch) return;
+    b.addEventListener("mouseenter", play);
+    b.addEventListener("focus", play);
+    b.addEventListener("mouseleave", () => v.pause());
+    b.addEventListener("blur", () => v.pause());
+  });
+  const dlg = document.getElementById("dlg");
+  grid.addEventListener("click", e => {
+    const b = e.target.closest(".fig"); if (!b) return;
+    const i = +b.dataset.i, f = figs[i];
+    dlg.innerHTML = `
+      <button class="x" aria-label="Close" id="x">×</button>
+      <div class="dsc"><div class="dl">
+        <div class="ph"><video src="/m/${f.id}.mp4" poster="/m/${f.id}.jpg" autoplay muted loop playsinline></video></div>
+        <div class="dt">
+          <h3>${f.name}</h3>
+          <p>${f.d}</p>
+          <p class="fine">10 in (25 cm) tall. Hand-painted, signed, with a certificate.</p>
+          ${f.sold ? `<p>This one has found a home.</p>` : `<div class="acts">
+            <a class="bb" href="${f.buy}"><b>Buy · $600</b><small>+ tax · $75 US shipping or free pickup in Boston</small></a>
+          </div>`}
+        </div>
+      </div></div>`;
+    document.getElementById("x").onclick = () => dlg.close();
+    dlg.showModal();
+  });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => { dlg.innerHTML = ""; });
+}
+  (() => { const v = document.querySelector('#made video'); if (!v || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { threshold: .4 }).observe(v); })();
+  (() => { const mq = matchMedia("(max-width:1000px)"), hero = document.querySelector(".hero"), parts = [document.querySelector(".hwrap"), document.querySelector(".seam")], vid = document.querySelector(".hvid");
+    let raf = 0;
+    const run = () => { raf = 0;
+      if (!mq.matches) { parts.forEach(p => { p.style.transform = ""; p.style.opacity = ""; }); vid.style.transform = ""; vid.style.removeProperty("--f"); return; }
+      const t = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * .45)));
+      parts.forEach(p => { p.style.transform = `translateY(${-scrollY * .5}px)`; p.style.opacity = 1 - t; });
+      vid.style.transform = `translateY(${Math.min(scrollY, hero.offsetHeight) * .25}px)`;
+      const u = Math.min(1, Math.max(0, (t - .4) / .6)); vid.style.setProperty("--f", (1 - u * u * (3 - 2 * u)).toFixed(3));
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
+    addEventListener("resize", run); run(); })();
+  (() => { const f = document.getElementById("kit"); if (!f) return;
+    f.addEventListener("submit", () => { setTimeout(() => { f.hidden = true; document.getElementById("kit-ok").hidden = false; }, 300); }); })();
+  (() => { const root = document.documentElement;
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { root.classList.remove("js"); return; }
+    const sel = [".visit", "#eight h2", "#left", ".fig", ".mk h2", ".mk .film", ".steps li", ".by", ".info h2", "dl > div", "details", ".end h2", ".ask", ".kit", ".foot"];
+    const els = document.querySelectorAll(sel.join(","));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+    els.forEach(el => {
+      const sibs = [...el.parentElement.children].filter(c => c.matches(sel.join(",")));
+      let i = sibs.indexOf(el);
+      if (el.matches(".fig")) { const cols = getComputedStyle(el.parentElement).gridTemplateColumns.split(" ").length || 1; i = i % cols; }
+      el.style.setProperty("--rd", Math.min(i, 6) * 0.08 + "s");
+      el.classList.add("rv"); io.observe(el); });
+    setTimeout(() => els.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add("on"); }), 50); })();
+  (() => { if (!matchMedia("(hover: none)").matches) return; const box = document.querySelector("#made .film"), v = box && box.querySelector("video"); if (!v) return;
+    v.removeAttribute("controls");
+    const off = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>';
+    const on = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+    const b = document.createElement("button"); b.className = "snd"; b.type = "button"; b.setAttribute("aria-label", "Turn sound on"); b.innerHTML = off; box.appendChild(b);
+    const toggle = () => { v.muted = !v.muted; if (!v.muted) { const p = v.play(); if (p) p.catch(() => {}); } b.innerHTML = v.muted ? off : on; b.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off"); };
+    b.addEventListener("click", e => { e.stopPropagation(); toggle(); }); v.addEventListener("click", toggle); })();
+</script>
+</body>
+</html>
