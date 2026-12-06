@@ -117,6 +117,10 @@ details p{margin:0 0 18px;color:var(--soft)}
 @media(max-width:600px){.kit input{flex-basis:100%}.kit .pill{flex:1 1 100%}}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(56px,8vw,112px);padding-top:20px;border-top:1px solid rgba(247,239,226,.3);font-size:14px;text-align:left}
 .foot a{color:var(--cream)}
+.foot{align-items:flex-end}.fl{display:flex;flex-direction:column;gap:6px}.copy{margin-left:auto;white-space:nowrap;opacity:.85}
+.snd{position:absolute;right:12px;bottom:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(26,10,8,.55);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.snd svg{width:20px;height:20px}
+.film{position:relative}
 dialog{border:0;border-radius:20px;padding:0;width:min(760px,calc(100vw - 32px));max-height:calc(100svh - 32px);background:var(--bg);color:var(--fg);overflow:hidden}
 .dsc{max-height:calc(100svh - 32px);overflow:auto;-webkit-overflow-scrolling:touch}
 dialog::backdrop{background:rgba(26,10,8,.6)}
@@ -231,7 +235,7 @@ dialog::backdrop{background:rgba(26,10,8,.6)}
 
 <footer class="red pad end">
   <div class="in">
-    <h2 class="serif">Ask us anything</h2>
+    <h2 class="serif">Still have questions?</h2>
     <p class="ask">Leave your name and email, and we'll write back.</p>
     <form class="kit" id="kit" action="https://app.kit.com/forms/10293343/subscriptions" method="post" target="kitf">
       <input id="kit-name" name="fields[first_name]" type="text" placeholder="Name" autocomplete="given-name" required>
@@ -241,8 +245,11 @@ dialog::backdrop{background:rgba(26,10,8,.6)}
     <p class="kit-ok" id="kit-ok" hidden>Thank you! We'll be in touch soon.</p>
     <iframe name="kitf" title="" hidden></iframe>
     <div class="foot">
-      <span>Alena Sokolova &amp; Konstantin Kapustin · 450 Harrison Ave, Suite 404, Boston</span>
-      <span><a href="https://www.instagram.com/kapustin.digital/">@kapustin.digital</a> · <a href="https://www.instagram.com/s.alyona.art/">@s.alyona.art</a> · kapustinartist@gmail.com</span>
+      <div class="fl">
+        <span>Alena Sokolova &amp; Konstantin Kapustin · 450 Harrison Ave, Suite 404, Boston</span>
+        <span><a href="https://www.instagram.com/kapustin.digital/">@kapustin.digital</a> · <a href="https://www.instagram.com/s.alyona.art/">@s.alyona.art</a> · kapustinartist@gmail.com</span>
+      </div>
+      <span class="copy">© 2026 Boston Nutcrackers</span>
     </div>
   </div>
 </footer>
@@ -332,6 +339,13 @@ dialog::backdrop{background:rgba(26,10,8,.6)}
       el.style.setProperty("--rd", Math.min(i, 6) * 0.08 + "s");
       el.classList.add("rv"); io.observe(el); });
     setTimeout(() => els.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add("on"); }), 50); })();
+  (() => { if (!matchMedia("(hover: none)").matches) return; const box = document.querySelector("#made .film"), v = box && box.querySelector("video"); if (!v) return;
+    v.removeAttribute("controls");
+    const off = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>';
+    const on = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+    const b = document.createElement("button"); b.className = "snd"; b.type = "button"; b.setAttribute("aria-label", "Turn sound on"); b.innerHTML = off; box.appendChild(b);
+    const toggle = () => { v.muted = !v.muted; if (!v.muted) { const p = v.play(); if (p) p.catch(() => {}); } b.innerHTML = v.muted ? off : on; b.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off"); };
+    b.addEventListener("click", e => { e.stopPropagation(); toggle(); }); v.addEventListener("click", toggle); })();
 </script>
 </body>
 </html>
