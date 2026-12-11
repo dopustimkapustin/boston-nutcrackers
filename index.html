@@ -3,6 +3,9 @@
 <head>
 <script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2NV5E86HTG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2NV5E86HTG');</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boston Nutcrackers</title>
 <meta name="description" content="Eight one-of-a-kind hand-painted nutcrackers by Alena Sokolova & Konstantin Kapustin, Boston. $600 each.">
@@ -359,6 +362,8 @@ dialog::backdrop{background:rgba(26,10,8,.6)}
     const b = document.createElement("button"); b.className = "snd"; b.type = "button"; b.setAttribute("aria-label", "Turn sound on"); b.innerHTML = off; box.appendChild(b);
     const toggle = () => { v.muted = !v.muted; if (!v.muted) { const p = v.play(); if (p) p.catch(() => {}); } b.innerHTML = v.muted ? off : on; b.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off"); };
     b.addEventListener("click", e => { e.stopPropagation(); toggle(); }); v.addEventListener("click", toggle); })();
+  document.addEventListener("click", e => { const a = e.target.closest("a.bb"); if (a && window.gtag) { const n = (document.querySelector("dialog[open] h3") || {}).textContent || ""; gtag("event", "buy_click", { item_name: n, value: 600, currency: "USD" }); } }, true);
+  (() => { const f = document.getElementById("kit"); if (f) f.addEventListener("submit", () => { if (window.gtag) gtag("event", "generate_lead", { form: "questions" }); }); })();
 </script>
 </body>
 </html>
