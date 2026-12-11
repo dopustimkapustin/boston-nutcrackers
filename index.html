@@ -115,7 +115,7 @@ details p{margin:0 0 18px;color:var(--soft)}
 .kit textarea::placeholder,.kit input::placeholder{color:rgba(247,239,226,.7)}
 .kit .pill{min-height:48px;padding:0 28px;flex:1 1 100%}
 .kit-ok{margin:28px 0 0;font-size:18px}
-.visit{max-width:640px;margin:clamp(56px,8vw,96px) auto 0}
+.visit{max-width:640px;margin:0 auto}.end h2.q2{margin-top:clamp(72px,10vw,120px)}
 .visit h3{font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;margin:0}
 .visit p{margin:12px 0 0;font-size:18px;opacity:.9;line-height:1.5}
 .visit p a{color:inherit;text-underline-offset:3px}
@@ -244,7 +244,12 @@ dialog::backdrop{background:rgba(26,10,8,.6)}
 
 <footer class="red pad end">
   <div class="in">
-    <h2 class="serif">Still have questions?</h2>
+    <div class="visit">
+      <h2 class="serif">See them in person</h2>
+      <p>Come by our studio in SoWa.<br><a href="https://maps.google.com/?q=450+Harrison+Ave+Suite+404+Boston+MA+02118" target="_blank" rel="noopener">450 Harrison Ave, Suite 404, Boston</a></p>
+      <div class="map"><iframe title="Map: 450 Harrison Ave, Boston" src="https://www.google.com/maps?q=450+Harrison+Ave,+Boston,+MA+02118&amp;z=15&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+    <h2 class="serif q2">Still have questions?</h2>
     <p class="ask">Ask away, and we'll write back.</p>
     <form class="kit" id="kit" action="https://app.kit.com/forms/10293343/subscriptions" method="post" target="kitf">
       <input id="kit-name" name="fields[first_name]" type="text" placeholder="Name" autocomplete="given-name" required>
@@ -254,11 +259,6 @@ dialog::backdrop{background:rgba(26,10,8,.6)}
     </form>
     <p class="kit-ok" id="kit-ok" hidden>Thank you! We'll be in touch soon.</p>
     <iframe name="kitf" title="" hidden></iframe>
-    <div class="visit">
-      <h3 class="serif">Or see them in person</h3>
-      <p>Come by our studio in SoWa.<br><a href="https://maps.google.com/?q=450+Harrison+Ave+Suite+404+Boston+MA+02118" target="_blank" rel="noopener">450 Harrison Ave, Suite 404, Boston</a></p>
-      <div class="map"><iframe title="Map: 450 Harrison Ave, Boston" src="https://www.google.com/maps?q=450+Harrison+Ave,+Boston,+MA+02118&amp;z=15&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-    </div>
     <div class="foot">
       <div><b>Artists</b><span>Alena Sokolova</span><span>Konstantin Kapustin</span></div>
       <div><b>Instagram</b><a href="https://www.instagram.com/kapustin.digital/">@kapustin.digital</a><a href="https://www.instagram.com/s.alyona.art/">@s.alyona.art</a></div>
